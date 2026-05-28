@@ -1,0 +1,393 @@
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cor-primaria: #00b3fa;
+  --cor-secundaria: #1d3557;
+  --cor-fundo: #0f0f0f;
+  --cor-superficie: #1a1a1a;
+  --cor-borda: #2e2e2e;
+  --cor-texto: #f1f1f1;
+  --cor-texto-muted: #888;
+  --cor-spotify: #1db954;
+  --cor-youtube: #ff0000;
+  --radius: 10px;
+  --fonte-display: 'Bebas Neue', sans-serif;
+  --fonte-corpo: 'DM Sans', sans-serif;
+}
+
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-corpo);
+  min-height: 100vh;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+#cabecalho {
+  background: var(--cor-secundaria);
+  border-bottom: 4px solid var(--cor-primaria);
+  padding: 2rem 1.5rem 1.5rem;
+  text-align: center;
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+#nome-banda {
+  font-family: var(--fonte-display);
+  font-size: clamp(3rem, 10vw, 6rem);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+#subtitulo-banda {
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-top: 0.4rem;
+}
+
+/* =============================================
+   BUSCA
+   ============================================= */
+.busca-container {
+  max-width: 860px;
+  margin: 2rem auto 0;
+  padding: 0 1.5rem;
+}
+
+#busca {
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius);
+  color: var(--cor-texto);
+  font-family: var(--fonte-corpo);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#busca:focus {
+  border-color: var(--cor-primaria);
+}
+
+#busca::placeholder {
+  color: var(--cor-texto-muted);
+}
+
+/* =============================================
+   MAIN CONTENT
+   ============================================= */
+#conteudo {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+
+/* =============================================
+   SEÇÃO DE PLAYLIST
+   ============================================= */
+.playlist-secao {
+  margin-bottom: 2.5rem;
+}
+
+.playlist-titulo {
+  font-family: var(--fonte-display);
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--playlist-cor, var(--cor-primaria));
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.playlist-vazia {
+  color: var(--cor-texto-muted);
+  font-size: 0.9rem;
+  padding: 1rem 0;
+}
+
+/* =============================================
+   CARD DE MÚSICA
+   ============================================= */
+.lista-musicas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card-musica {
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+  user-select: none;
+}
+
+.card-musica:hover {
+  background: #222;
+  border-color: #444;
+  transform: translateX(3px);
+}
+
+.card-musica:active {
+  transform: translateX(3px) scale(0.99);
+}
+
+.card-tom {
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  min-width: 2.5rem;
+  text-align: center;
+  color: var(--playlist-cor, var(--cor-primaria));
+  line-height: 1;
+}
+
+.card-info {
+  flex: 1;
+}
+
+.card-titulo {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.card-artista {
+  font-size: 0.82rem;
+  color: var(--cor-texto-muted);
+  margin-top: 2px;
+}
+
+.card-seta {
+  color: var(--cor-texto-muted);
+  font-size: 1rem;
+}
+
+/* =============================================
+   MODAL
+   ============================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal.oculto {
+  display: none;
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(3px);
+}
+
+.modal-box {
+  position: relative;
+  z-index: 1;
+  background: #1a1a1a;
+  border: 1px solid var(--cor-borda);
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 1.5rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.modal-header h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.modal-header p {
+  font-size: 0.85rem;
+  color: var(--cor-texto-muted);
+  margin-top: 2px;
+}
+
+.btn-fechar {
+  background: var(--cor-borda);
+  border: none;
+  color: var(--cor-texto-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn-fechar:hover {
+  background: var(--cor-primaria);
+  color: #fff;
+}
+
+.modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.badge-tom {
+  font-family: var(--fonte-display);
+  font-size: 1.6rem;
+  background: var(--cor-primaria);
+  color: #fff;
+  padding: 0.1rem 0.7rem;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.obs {
+  font-size: 0.85rem;
+  color: var(--cor-texto-muted);
+  font-style: italic;
+}
+
+.modal-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.15s, transform 0.1s;
+  font-family: var(--fonte-corpo);
+}
+
+.btn-link:hover {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-spotify {
+  background: var(--cor-spotify);
+  color: #fff;
+}
+
+.btn-youtube {
+  background: var(--cor-youtube);
+  color: #fff;
+}
+
+.btn-pdf {
+  background: #2e2e2e;
+  color: #f1f1f1;
+  border: 1px solid #444;
+}
+
+/* =============================================
+   ÁREA DO PDF
+   ============================================= */
+.modal-pdf-area {
+  flex: 1;
+  min-height: 300px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #111;
+  border: 1px solid var(--cor-borda);
+  position: relative;
+}
+
+.pdf-loading {
+  padding: 2rem;
+  text-align: center;
+  color: var(--cor-texto-muted);
+  font-size: 0.9rem;
+}
+
+.pdf-frame {
+  width: 100%;
+  height: 60vh;
+  border: none;
+}
+
+.pdf-erro {
+  padding: 2rem;
+  text-align: center;
+  color: var(--cor-texto-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.pdf-erro a {
+  color: var(--cor-primaria);
+}
+
+.pdf-erro code {
+  background: var(--cor-borda);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* =============================================
+   UTILITÁRIOS
+   ============================================= */
+.oculto {
+  display: none !important;
+}
+
+/* =============================================
+   RESPONSIVO
+   ============================================= */
+@media (max-width: 600px) {
+  .modal-links {
+    flex-direction: column;
+  }
+
+  .btn-link {
+    justify-content: center;
+  }
+
+  #nome-banda {
+    font-size: 3rem;
+  }
+}
