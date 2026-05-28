@@ -56,7 +56,19 @@ body {
   color: rgba(255,255,255,0.55);
   margin-top: 0.4rem;
 }
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: flex-start;
+}
 
+.header-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 /* =============================================
    BUSCA
    ============================================= */
